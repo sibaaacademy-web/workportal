@@ -1,0 +1,97 @@
+import { PortalData } from "@/types/portal";
+
+export const DEFAULT_PORTAL_DATA: PortalData = {
+  divisions: [
+    {
+      id: "div-akademik",
+      name: "Akademik & Pengajaran N5/N4",
+      color: "#1D4ED8",
+      description: "Kurikulum, silabus JLPT, jadwal kelas online & offline Yogyakarta",
+    },
+    {
+      id: "div-marketing",
+      name: "Marketing & Penerimaan Siswa",
+      color: "#0EA5E9",
+      description: "Kampanye digital, konten media sosial, pendaftaran & promo cashback",
+    },
+    {
+      id: "div-operasional",
+      name: "Operasional & Asrama",
+      color: "#10B981",
+      description: "Inventaris kantor, manajemen asrama gratis, dan perizinan Disnaker",
+    },
+    {
+      id: "div-finance",
+      name: "Keuangan & Administrasi",
+      color: "#F59E0B",
+      description: "Laporan keuangan, payroll sensei, dan administrasi siswa",
+    },
+  ],
+  links: [
+    {
+      id: "link-1",
+      title: "Database Siswa Aktif N5 & N4",
+      url: "https://drive.google.com",
+      divisionId: "div-akademik",
+      category: "Spreadsheet",
+      description: "Rekap kehadiran, nilai tryout JLPT, dan progres kelas",
+      addedBy: "Admin Sibaa",
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    },
+    {
+      id: "link-2",
+      title: "Folder Materi & Modul Sensei",
+      url: "https://drive.google.com",
+      divisionId: "div-akademik",
+      category: "Folder Drive",
+      description: "Modul Minna no Nihongo, audio choukai, dan latihan kanji",
+      addedBy: "Admin Sibaa",
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    },
+    {
+      id: "link-3",
+      title: "Brand Guidelines & Aset Desain",
+      url: "https://drive.google.com",
+      divisionId: "div-marketing",
+      category: "Folder Drive",
+      description: "Logo Sibaa Academy, palet warna, template feed & brosur",
+      addedBy: "Admin Sibaa",
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    },
+    {
+      id: "link-4",
+      title: "Data Penghuni Asrama Yogyakarta",
+      url: "https://drive.google.com",
+      divisionId: "div-operasional",
+      category: "Spreadsheet",
+      description: "Pembagian kamar asrama siswa & jadwal piket",
+      addedBy: "Admin Sibaa",
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    },
+  ],
+  logs: [
+    {
+      id: "log-init",
+      senderName: "Sistem Sibaa",
+      message: "Portal kerja terhubung ke database Upstash Redis.",
+      actionType: "add",
+      timestamp: new Date().toISOString(),
+    },
+  ],
+  reminders: [
+    {
+      id: "rem-1",
+      title: "Rekap Absensi & Evaluasi Bulanan Kelas N5",
+      dueDate: new Date(Date.now() + 3 * 86400000).toISOString().split("T")[0],
+      divisionId: "div-akademik",
+      priority: "Tinggi",
+      completed: false,
+      createdBy: "Admin Sibaa",
+    },
+  ],
+  lastUpdated: new Date().toISOString(),
+};
