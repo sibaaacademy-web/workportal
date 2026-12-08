@@ -1,0 +1,202 @@
+export const INITIAL_DIVISIONS = [
+  { id: "div-1", name: "Akademik & Kurikulum", color: "#73A270" },
+  { id: "div-2", name: "Marketing & Sosmed", color: "#FF6337" },
+  { id: "div-3", name: "HR, Legal & Disnaker", color: "#3B82F6" },
+  { id: "div-4", name: "Keuangan & Admin", color: "#F59E0B" },
+  { id: "div-5", name: "Asrama & Operasional", color: "#7BB092" },
+];
+
+export const INITIAL_USERS = [
+  {
+    id: "user-isnandar",
+    name: "Isnandar",
+    title: "Manajer Operasional",
+    role: "admin",
+    division: "Semua Divisi",
+    pin: process.env.ADMIN_PIN || "9988",
+  },
+  {
+    id: "user-advisor",
+    name: "Advisor",
+    title: "Advisor Sibaa Academy",
+    role: "advisor",
+    division: "Semua Divisi",
+    pin: "1234",
+  },
+  {
+    id: "user-byan",
+    name: "Byan",
+    title: "Staff Marketing & Sosmed",
+    role: "staff",
+    division: "Marketing & Sosmed",
+    pin: process.env.OFFICE_PIN || "2026",
+  },
+  {
+    id: "user-tiara",
+    name: "Tiara",
+    title: "Sensei",
+    role: "staff",
+    division: "Akademik & Kurikulum",
+    pin: "3030",
+  },
+];
+
+export const INITIAL_LINKS = [
+  {
+    id: "1",
+    title: "Master Data Siswa & Absensi N5/N4",
+    description: "Rekap kehadiran kelas online & offline Yogyakarta serta progres JLPT.",
+    url: "https://docs.google.com/spreadsheets/",
+    division: "Akademik & Kurikulum",
+    createdBy: "Tiara",
+    pinned: true,
+    createdAt: "2026-12-06T01:00:00.000Z",
+    updatedAt: "2026-12-06T01:00:00.000Z",
+  },
+  {
+    id: "2",
+    title: "Content Calendar & Asset Sosmed Sibaa",
+    description: "Jadwal posting Instagram, TikTok, copywriting, dan link aset desain.",
+    url: "https://docs.google.com/spreadsheets/",
+    division: "Marketing & Sosmed",
+    createdBy: "Byan",
+    pinned: true,
+    createdAt: "2026-12-05T14:30:00.000Z",
+    updatedAt: "2026-12-05T14:30:00.000Z",
+  },
+  {
+    id: "3",
+    title: "Dokumen Perizinan Disnaker & Legalitas",
+    description: "Folder arsip SK LPK, dokumen kerja sama, dan administrasi resmi.",
+    url: "https://drive.google.com/drive/folders/",
+    division: "HR, Legal & Disnaker",
+    createdBy: "Isnandar",
+    pinned: false,
+    createdAt: "2026-12-03T09:00:00.000Z",
+    updatedAt: "2026-12-03T09:00:00.000Z",
+  },
+  {
+    id: "4",
+    title: "Laporan Cashflow & Cashback JLPT",
+    description: "Pencatatan SPP, operasional asrama gratis, dan pencairan cashback siswa lulus.",
+    url: "https://docs.google.com/spreadsheets/",
+    division: "Keuangan & Admin",
+    createdBy: "Isnandar",
+    pinned: false,
+    createdAt: "2026-12-01T10:15:00.000Z",
+    updatedAt: "2026-12-01T10:15:00.000Z",
+  },
+  {
+    id: "5",
+    title: "SOP & Inventaris Asrama Yogyakarta",
+    description: "Daftar penghuni asrama, tata tertib, dan pengecekan fasilitas bulanan.",
+    url: "https://docs.google.com/document/",
+    division: "Asrama & Operasional",
+    createdBy: "Isnandar",
+    pinned: false,
+    createdAt: "2026-11-28T08:00:00.000Z",
+    updatedAt: "2026-11-28T08:00:00.000Z",
+  },
+];
+
+export const INITIAL_MESSAGES = [
+  {
+    id: "msg-1",
+    senderId: "user-isnandar",
+    sender: "Isnandar",
+    senderTitle: "Manajer Operasional",
+    senderRole: "admin",
+    senderDivision: "Semua Divisi",
+    mentions: ["Byan", "Tiara"],
+    content:
+      "Halo @Byan dan @Tiara, selamat datang di Room Chat Sibaa Academy! Identitas otomatis terhubung dan Anda bisa mention rekan tim langsung menggunakan @Nama.",
+    pinned: true,
+    createdAt: "2026-12-08T01:30:00.000Z",
+  },
+];
+
+export const INITIAL_DEADLINES = [
+  {
+    id: "dl-1",
+    title: "Rapat Launch Marketing & Tender Agency",
+    dueDate: "2026-12-10",
+    category: "Marketing & Sosmed",
+    priority: "urgent",
+    createdBy: "Isnandar",
+    note: "Finalisasi materi presentasi dan brand assets",
+  },
+  {
+    id: "dl-2",
+    title: "Penutupan Pendaftaran Kelas N5 Online & Offline Jogja",
+    dueDate: "2026-12-15",
+    category: "Akademik & Kurikulum",
+    priority: "important",
+    createdBy: "Advisor",
+    note: "Verifikasi kuota asrama gratis & berkas siswa baru",
+  },
+  {
+    id: "dl-3",
+    title: "Laporan Berkala Lembaga ke Disnaker",
+    dueDate: "2026-12-28",
+    category: "HR, Legal & Disnaker",
+    priority: "normal",
+    createdBy: "Isnandar",
+    note: "Rekap jumlah peserta pelatihan semester berjalan",
+  },
+];
+
+export const INITIAL_TASKS = [
+  {
+    id: "task-1",
+    title: "Finalisasi Materi Key Visual & Konten Reels N5",
+    division: "Marketing & Sosmed",
+    periodMonth: "2026-12",
+    status: "dikerjakan",
+    estimatedEndAt: "2026-12-10T17:00",
+    assignedBy: "Isnandar (Manajer Operasional)",
+    respondedBy: "Byan",
+    note: "Siapkan 3 variasi desain untuk Instagram, TikTok, dan Threads.",
+    createdAt: "2026-12-06T08:00:00.000Z",
+    updatedAt: "2026-12-08T09:00:00.000Z",
+  },
+  {
+    id: "task-2",
+    title: "Susun Silabus & Modul Latihan Choukai N4",
+    division: "Akademik & Kurikulum",
+    periodMonth: "2026-12",
+    status: "selesai",
+    estimatedEndAt: "2026-12-08T15:00",
+    assignedBy: "Advisor",
+    respondedBy: "Tiara",
+    note: "Sudah diunggah ke folder Google Drive Akademik.",
+    createdAt: "2026-12-04T10:00:00.000Z",
+    updatedAt: "2026-12-08T14:20:00.000Z",
+  },
+  {
+    id: "task-3",
+    title: "Persiapan Video Pembelajaran N4 Batch Januari",
+    division: "Akademik & Kurikulum",
+    periodMonth: "2027-01",
+    status: "diserahkan",
+    estimatedEndAt: "2027-01-15T16:00",
+    assignedBy: "Isnandar (Manajer Operasional)",
+    respondedBy: "",
+    note: "Target penyelesaian modul video N4 untuk kelas awal tahun.",
+    createdAt: "2026-12-08T08:30:00.000Z",
+    updatedAt: "2026-12-08T08:30:00.000Z",
+  },
+];
+
+export const INITIAL_NOTIFICATIONS = [
+  {
+    id: "notif-msg-1",
+    action: "message",
+    title: "Isnandar",
+    messagePreview:
+      "Halo @Byan dan @Tiara, selamat datang di Room Chat Sibaa Academy!",
+    messageId: "msg-1",
+    mentions: ["Byan", "Tiara"],
+    division: "Room Chat",
+    timestamp: "2026-12-08T01:30:00.000Z",
+  },
+];
