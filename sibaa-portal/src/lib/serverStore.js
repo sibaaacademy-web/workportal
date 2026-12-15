@@ -1,4 +1,4 @@
-import { Redis } from "@upstash/redis";
+import { Redis } from "@upstash/redis/cloudflare";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import {
   INITIAL_DIVISIONS,
@@ -102,7 +102,6 @@ export async function getRedisClient() {
       return new Redis({
         url,
         token,
-        cache: false,
       });
     }
   } catch (err) {
