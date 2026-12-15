@@ -1,4 +1,5 @@
 import { Redis } from "@upstash/redis";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import {
   INITIAL_DIVISIONS,
   INITIAL_USERS,
@@ -48,6 +49,15 @@ function cleanEnvValue(val) {
 
 function getCloudflareEnvSafe() {
   try {
+    const ctx = getCloudflareContext();
+    if (ctx && typeof ctx === "object" && ctx.env) {
+      return ctx.env;
+    }
+  } catch {
+    // Abaikan jika dipanggil saat build time atau di luar request context
+  }
+
+  try {
     const cfSymbol = Symbol.for("__cloudflare-context__");
     const cfCtx = globalThis?.[cfSymbol];
     if (cfCtx && typeof cfCtx === "object" && cfCtx.env) {
@@ -56,6 +66,7 @@ function getCloudflareEnvSafe() {
   } catch {
     // Abaikan jika tidak berjalan di runtime Cloudflare Workers
   }
+
   return {};
 }
 
@@ -91,7 +102,7 @@ export async function getRedisClient() {
       return new Redis({
         url,
         token,
-        cache: "no-store",
+        cache: false,
       });
     }
   } catch (err) {
