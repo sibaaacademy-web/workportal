@@ -1,4 +1,4 @@
-# Sibaa Academy — Internal Workspace Portal (v1.6)
+# Sibaa Academy — Internal Workspace Portal (v16)
 
 Portal kerja internal **Sibaa Academy (Lembaga Pelatihan Bahasa Jepang)** berbasis **Next.js 14**, **Tailwind CSS**, dan **Upstash Redis** dengan antarmuka asli Sibaa Academy (`#73A270` & `#FF6337`).
 
